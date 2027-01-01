@@ -76,7 +76,6 @@ button{cursor:pointer}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:18px}
 .head h1{font:400 28px/1.2 var(--display);margin:0}
 .head h1 small{font:400 15px/1 var(--body);color:var(--muted);margin-left:8px}
-.chips{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
 .chip{border:1px solid var(--line);background:var(--surface);padding:4px 11px;border-radius:99px;font-size:13.5px;flex:none}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:flex;gap:22px;align-items:flex-start}
@@ -409,15 +408,14 @@ const SQ=(cls)=>`<img class="${cls}" src="images/squirrel.webp" alt="" width="13
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=s=>esc(s).replace(/\{\?([^}]+)\}/g,'<mark title="Hard to read. Best guess.">$1</mark>');
-const S={view:'browse',node:'all',q:'',decade:'all',few:false,id:null,done:{},reading:null,en:false,sug:true,look:'typed',sel:{}};
+const S={view:'browse',node:'all',q:'',id:null,done:{},reading:null,en:false,sug:true,look:'typed',sel:{}};
 const nodes={};TREE.forEach(g=>{nodes[g.id]={label:g.label,ids:[g.id,...(g.kids||[]).map(k=>k.id)]};(g.kids||[]).forEach(k=>nodes[k.id]={label:k.label,ids:[k.id],parent:g.label})});
 const match=(r,id)=>id==='all'||nodes[id].ids.some(x=>r.cats.includes(x));
 const find=id=>RECIPES.find(r=>r.id===id);
-const dec=y=>Math.floor(y/10)*10;
 
 function filtered(){
   const q=S.q.trim().toLowerCase();
-  return RECIPES.filter(r=>match(r,S.node)&&(S.decade==='all'||dec(r.year)==S.decade)&&(!S.few||r.noMethod)&&
+  return RECIPES.filter(r=>match(r,S.node)&&
     (!q||[r.title,r.by,r.where,...(r.ingredients||[])].join(' ').toLowerCase().includes(q)));
 }
 function paper(r){
@@ -488,16 +486,11 @@ addEventListener('resize',()=>{if(innerWidth!==wallWidth){wallWidth=innerWidth;i
 const isDessert=id=>id==='sweets'||TREE.find(g=>g.id==='sweets').kids.some(k=>k.id===id);
 function renderBrowse(){
   const list=filtered(),nd=S.node==='all'?'All recipes':nodes[S.node].label;
-  const chip=(k,v,l,p)=>`<button class="chip" aria-pressed="${p}" data-chip="${k}" data-v="${v}">${l}</button>`;
-  let h=kidsRow()+`<div class="head"><h1>${esc(nd)} <small>${list.length} ${list.length===1?'card':'cards'}</small></h1><div class="chips" role="group" aria-label="Filters">`;
-  h+=chip('decade','all','Any decade',S.decade==='all');
-  [1950,1960,1970,1980].forEach(d=>h+=chip('decade',d,d+'s',S.decade==d));
-  h+=chip('few','1','Little or no instructions',S.few)+'</div></div>';
-  h+=list.length?'<div class="grid">'+list.map(r=>`<button class="item" data-open="${r.id}">${r.id===S.peek?SQ('peek',false,S.peekFace):''}<div class="cardwrap">${face(r)}</div><div class="cap"><b>${esc(r.title)}</b><span>${cap(r)}</span></div></button>`).join('')+'</div>':'<div class="empty">'+SQ('sq',Math.random()<.5,pick(FACES))+'<p style="margin:0">Nothing here but a squirrel. Try another search, category or decade.</p></div>';
-  const kx=$('#main .kids')?.scrollLeft||0,cx=$('#main .chips')?.scrollLeft||0;
+  let h=kidsRow()+`<div class="head"><h1>${esc(nd)} <small>${list.length} ${list.length===1?'card':'cards'}</small></h1></div>`;
+  h+=list.length?'<div class="grid">'+list.map(r=>`<button class="item" data-open="${r.id}">${r.id===S.peek?SQ('peek',false,S.peekFace):''}<div class="cardwrap">${face(r)}</div><div class="cap"><b>${esc(r.title)}</b><span>${cap(r)}</span></div></button>`).join('')+'</div>':'<div class="empty">'+SQ('sq',Math.random()<.5,pick(FACES))+'<p style="margin:0">Nothing here but a squirrel. Try another search or category.</p></div>';
+  const kx=$('#main .kids')?.scrollLeft||0;
   $('#main').innerHTML=h;
   const ks=$('#main .kids');if(ks)ks.scrollLeft=kx;
-  $('#main .chips').scrollLeft=cx;
   wall(true);
   arlene.page(isDessert(S.node)?'dessert':'home');
 }
@@ -644,7 +637,6 @@ document.addEventListener('click',e=>{
   if(t.dataset.node){S.view='browse';S.node=t.dataset.node;const y=scrollY;render();
     // stay by the tabs rather than jumping up past the headline
     window.scrollTo(0,Math.min(y,$('#tree').getBoundingClientRect().top+scrollY-$('.top').offsetHeight-8));return}
-  if(t.dataset.chip){if(t.dataset.chip==='few')S.few=!S.few;else S.decade=t.dataset.v==='all'?'all':+t.dataset.v;render();return}
   if(t.dataset.open){S.view='detail';S.id=t.dataset.open;S.en=false;render();window.scrollTo(0,0);return}
   if(t.dataset.print){openPrint(t.dataset.print);return}
   const a=t.dataset.act;
@@ -654,7 +646,7 @@ document.addEventListener('click',e=>{
   else if(a==='look'){S.look=t.dataset.v;render()}
   else if(a==='closem')closeM();
   else if(a==='doprint'){document.body.classList.add('printing');setTimeout(()=>window.print(),50)}
-  else if(t.id==='home'){S.view='browse';S.node='all';S.q='';$('#q').value='';S.decade='all';S.few=false;render();window.scrollTo(0,0)}
+  else if(t.id==='home'){S.view='browse';S.node='all';S.q='';$('#q').value='';render();window.scrollTo(0,0)}
   else if(t.id==='addBtn'){S.view='add';render();window.scrollTo(0,0)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='sugchk'){S.sug=e.target.checked;renderDetail()}});
