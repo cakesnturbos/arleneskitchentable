@@ -229,31 +229,23 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .top{background:var(--mint)}
 .top::after{height:16px;border-top:3px solid var(--chrome);background:conic-gradient(var(--chrome) 25%,#fff 0 50%,var(--chrome) 0 75%,#fff 0) 0 0/16px 16px}
 .brand b{font:400 36px/1 'Yellowtail',cursive;color:var(--accent)}
-/* Headline: a big name, and the squirrel doing the talking. It scrolls away; only the search bar below stays put. */
-.mast{background:var(--mint);margin:0 -16px -1px;padding:18px 16px 4px}
-.mast .brand{gap:clamp(8px,2vw,20px);align-items:flex-end;max-width:100%}
-.mast .brand .sq{width:auto;height:clamp(170px,20vw,226px);margin:-16px -12px 0 -14px}
-.mast .bt{align-items:flex-start;gap:clamp(10px,1.6vw,16px);min-width:0;padding-bottom:10px}
+/* Headline: a big name, and Arlene with her fork and pie doing the talking. It scrolls away; only the search bar below stays put. */
+.mast{background:var(--mint);margin:0 -16px -1px;padding:20px 16px 8px}
+.mast .wrap{display:flex;align-items:center;gap:clamp(20px,3vw,34px)}
+.snap{flex:none;border:0;padding:8px 8px 22px;background:#fff;width:clamp(170px,19vw,212px);transform:rotate(-3deg);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.snap video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#8f9f8c}
+.mast .bt{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.8vw,20px);min-width:0}
 .mast .brand b{font-size:clamp(46px,7.4vw,76px);line-height:.95;text-wrap:balance}
-.talk{display:flex;flex-wrap:wrap;gap:8px 12px}
+.talk{margin:0;display:flex;flex-wrap:wrap;gap:8px 12px}
 .mast .bt .bub{position:relative;background:#fff;color:var(--chrome);border:2px solid var(--chrome);border-radius:20px;padding:7px 16px;font:600 clamp(17px,2.2vw,23px)/1.25 var(--body)}
 .b1::before,.b1::after{content:"";position:absolute;right:100%;top:50%;border:solid transparent;border-right-color:var(--chrome);border-width:9px 15px 5px 0;transform:translateY(-50%)}
 .b1::after{right:calc(100% - 3px);border-right-color:#fff;border-width:6px 12px 3px 0}
 .mast .bt .b2{background:var(--accent);color:var(--accent-ink)}
-/* The bubbles pop up as he says each line; the delays match squirrel-talking.webp */
+/* The second bubble lands on her wink */
 .talk.wait .bub{opacity:0}
-.talk.play .bub{transform-origin:0 100%;animation:pop .35s 1.4s cubic-bezier(.3,1.6,.5,1) backwards}
-.talk.play .b2{animation-delay:3.6s}
+.talk.play .bub{transform-origin:0 100%;animation:pop .35s .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.talk.play .b2,.talk.one.play .b1{animation-delay:3.5s}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
-/* Arlene at the top of Dessert: a small video in a Polaroid frame, with a speech bubble */
-.treat{display:flex;align-items:center;gap:22px;margin:4px 0 22px 6px}
-.treat button{border:0;padding:8px 8px 22px;background:#fff;width:clamp(150px,20vw,210px);flex:none;transform:rotate(-2.5deg);box-shadow:0 2px 8px rgba(0,0,0,.28)}
-.treat video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#8f9f8c}
-.treat p{position:relative;margin:0;background:#fff;color:var(--chrome);border:2px solid var(--chrome);border-radius:20px;padding:9px 18px;font:600 clamp(17px,2.2vw,22px)/1.25 var(--body);transform-origin:0 50%}
-.treat p::before,.treat p::after{content:"";position:absolute;right:100%;top:50%;border:solid transparent;border-right-color:var(--chrome);border-width:9px 15px 5px 0;transform:translateY(-50%)}
-.treat p::after{right:calc(100% - 3px);border-right-color:#fff;border-width:6px 12px 3px 0}
-.treat.hush p{visibility:hidden}
-.treat.tell p{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @media (max-width:520px){
   #main{padding:16px 12px 26px;margin-inline:-6px}
   .tabs{padding-inline:8px}
@@ -262,16 +254,14 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
   .col{gap:20px}
   .item .cap b{font-size:15px}
   .item .cap span{font-size:12.5px}
-  .treat{gap:18px;margin-left:4px}
-  .treat button{width:140px}
-  .treat p{font-size:16px;padding:8px 12px;text-wrap:balance}
   .mast{padding-top:16px}
-  .mast .brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;width:100%}
+  .mast .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 18px}
   .mast .bt{display:contents}
-  .mast .brand b{grid-area:1/1/2/3;font-size:min(11.6vw,58px);text-wrap:nowrap}
-  .mast .brand .sq{grid-area:2/1;height:164px;margin:-14px -10px 0 -14px}
-  .talk{grid-area:2/2;align-self:center;flex-direction:column;align-items:flex-start;gap:10px}
-  .mast .bt .bub{font-size:clamp(14px,4.15vw,17px);padding:7px 12px;white-space:nowrap}
+  .mast .brand{grid-area:1/1/2/3}
+  .mast .brand b{font-size:min(11.6vw,58px);text-wrap:nowrap}
+  .snap{grid-area:2/1;width:128px;padding-bottom:18px;margin:0 0 6px 4px}
+  .talk{grid-area:2/2;flex-direction:column;align-items:flex-start;gap:10px}
+  .mast .bt .bub{font-size:clamp(13px,3.9vw,17px);padding:7px 11px;white-space:nowrap}
 }
 .btn{border-radius:999px;border:2px solid var(--chrome);font-weight:600}
 .btn.primary{box-shadow:3px 3px 0 var(--chrome)}
@@ -292,7 +282,8 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 <body>
 
 <header class="mast"><div class="wrap">
-  <button class="brand" id="home" aria-label="Arlene's Kitchen Table, home. Are you hungry? That wasn't a question."><img class="sq" id="sqh" src="images/squirrel-rest.webp" alt="" width="346" height="380"><span class="bt"><b>Arlene's Kitchen Table</b><span class="talk"><span class="bub b1">Are you hungry?</span><span class="bub b2">That wasn&rsquo;t a question.</span></span></span></button>
+  <button class="snap" id="snap" aria-label="Play Arlene again"><video id="arlene" src="images/arlene-wink.mp4" poster="images/arlene-wink.webp" width="640" height="640" muted playsinline preload="auto"></video></button>
+  <div class="bt"><button class="brand" id="home" aria-label="Arlene's Kitchen Table, home"><b>Arlene's Kitchen Table</b></button><p class="talk"><span class="bub b1">Are you hungry?</span> <span class="bub b2">That wasn&rsquo;t a question.</span></p></div>
 </div></header>
 <div class="top"><div class="wrap">
   <div class="search"><input id="q" type="search" placeholder="Search cards, cooks or places" aria-label="Search recipes"></div>
@@ -312,24 +303,24 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <div class="thanks" id="thanks" hidden role="dialog" aria-modal="true" aria-labelledby="thx"><div class="tb"><div class="arlene"><video id="laugh" src="images/laughing-arlene.mp4" poster="images/laughing-arlene.webp" width="720" height="720" playsinline preload="none" aria-label="Arlene, holding a plate of spaghetti, throws her head back and laughs"></video></div>
-  <h2 id="thx">Thank you!</h2><p class="says">Arlene is laughing.</p><p>Your card is on its way. Once it is approved it will show up in the drawer.</p>
+  <h2 id="thx">Thank you!</h2><p class="says">Arlene is laughing.</p><p>Your card is on its way. Once it is approved it will show up in the recipe box.</p>
   <p class="hear"><button class="btn" id="hearLaugh">Hear her laugh</button></p>
-  <button class="btn primary" id="thanksOk">Back to the drawer</button></div></div>
+  <button class="btn primary" id="thanksOk">Back to the recipe box</button></div></div>
 
 <script src="config.js"></script>
 <script>
 const cfg=window.AKT_CONFIG||{};
-// The squirrel acts out the tagline once when the page opens, and again when he is tapped. Without motion, or if he can't load, the words simply show.
-const squirrel=(()=>{const im=document.querySelector('#sqh'),talk=document.querySelector('.talk'),still=matchMedia('(prefers-reduced-motion:reduce)');let file,url;
-  return async()=>{if(still.matches)return;
-    talk.classList.remove('play');talk.classList.add('wait');
-    const late=setTimeout(()=>talk.classList.remove('wait'),5000);
-    try{file=file||fetch('images/squirrel-talking.webp').then(r=>{if(!r.ok)throw 0;return r.blob()});
-      const old=url;url=URL.createObjectURL(await file);if(old)URL.revokeObjectURL(old);
-      im.src=url;await im.decode();clearTimeout(late);void talk.offsetWidth;talk.classList.add('play')}
-    catch{file=null;im.src='images/squirrel-rest.webp'}
-    clearTimeout(late);talk.classList.remove('wait')}})();
-squirrel();
+// Arlene wiggles her fork, peeks at the pie and winks: once when the page opens, when Dessert is first opened, and when tapped.
+// On dessert pages her line changes. Without motion, or if the video can't play, her picture and words simply show.
+const arlene=(()=>{const v=document.querySelector('#arlene'),talk=document.querySelector('.talk'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  const LINES={home:['Are you hungry?','That wasn\u2019t a question.'],dessert:['I saved you a slice.','']};let now='home';
+  const play=()=>{if(still.matches)return;
+    talk.classList.remove('play');void talk.offsetWidth;v.muted=true;v.currentTime=0;
+    talk.classList.add('wait');
+    v.play().then(()=>talk.classList.add('play'),()=>{}).finally(()=>talk.classList.remove('wait'))};
+  document.querySelector('#snap').onclick=e=>{e.stopPropagation();play()};
+  return{play,page(k){if(k===now)return;now=k;talk.querySelectorAll('.bub').forEach((b,i)=>{b.textContent=LINES[k][i];b.hidden=!LINES[k][i]});talk.classList.toggle('one',k==='dessert');play()}}})();
+arlene.play();
 if(matchMedia('(max-width:520px)').matches)document.querySelector('#q').placeholder='Search cards';
 const TREE=[
  {id:'meals',label:'Meals',kids:[{id:'breakfast',label:'Breakfast'},{id:'lunch',label:'Lunch'},{id:'dinner',label:'Dinner'},{id:'casseroles',label:'Casseroles'},{id:'pasta',label:'Pasta Dishes'},{id:'sides',label:'Side Dishes'}]},
@@ -494,22 +485,7 @@ function wall(fresh){
 }
 let wallWidth=innerWidth;
 addEventListener('resize',()=>{if(innerWidth!==wallWidth){wallWidth=innerWidth;if(S.view==='browse')wall()}});
-/* Arlene and her pie, shown above Dessert and its categories. One element is kept and moved, so filtering doesn't restart her.
-   She plays the first time Dessert is opened, and again when tapped; the bubble pops up with her wink. */
 const isDessert=id=>id==='sweets'||TREE.find(g=>g.id==='sweets').kids.some(k=>k.id===id);
-const treat=(()=>{let el,v,seen=false;const WINK=3.5;
-  const say=()=>{if(el.classList.contains('hush')){el.classList.remove('hush');el.classList.add('tell')}};
-  const start=()=>{el.classList.remove('tell');el.classList.add('hush');v.currentTime=0;v.play().catch(say)};
-  return main=>{
-    if(!el){el=document.createElement('div');el.className='treat';
-      el.innerHTML='<button id="treatBtn" aria-label="Play Arlene again"><video src="images/arlene-wink.mp4" poster="images/arlene-wink.webp" width="640" height="640" muted playsinline preload="auto" aria-label="Arlene holds up a fork and a slice of cherry pie, and winks"></video></button><p>I saved you a slice.</p>';
-      v=el.querySelector('video');v.muted=true;
-      v.ontimeupdate=()=>{if(v.currentTime>=WINK)say()};v.onended=v.onerror=say;
-      el.querySelector('p').onanimationend=()=>el.classList.remove('tell');
-      el.querySelector('button').onclick=e=>{e.stopPropagation();start()}}
-    main.querySelector('.head').after(el);
-    if(!seen){seen=true;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)start()}
-    else if(v.paused&&!v.ended&&v.currentTime>0)v.play().catch(say)}})();
 function renderBrowse(){
   const list=filtered(),nd=S.node==='all'?'All recipes':nodes[S.node].label;
   const chip=(k,v,l,p)=>`<button class="chip" aria-pressed="${p}" data-chip="${k}" data-v="${v}">${l}</button>`;
@@ -523,7 +499,7 @@ function renderBrowse(){
   const ks=$('#main .kids');if(ks)ks.scrollLeft=kx;
   $('#main .chips').scrollLeft=cx;
   wall(true);
-  if(!S.q&&list.length&&isDessert(S.node))treat($('#main'));
+  arlene.page(isDessert(S.node)?'dessert':'home');
 }
 function typed(r,o){
   const d=(o.en&&r.en)?r.en:r,s=r.suggest;
@@ -542,7 +518,7 @@ function renderDetail(){
   else tools=`<div class="row" style="margin-bottom:12px"><button class="chip" aria-pressed="${S.look==='typed'}" data-act="look" data-v="typed">Typed</button><button class="chip" aria-pressed="${S.look==='hand'}" data-act="look" data-v="hand">Clear handwriting</button>${r.en?`<button class="chip" aria-pressed="${S.en}" data-act="en">English</button>`:''}</div>${S.look==='hand'?`<div class="cardwrap">${paper(handR(r,{en:S.en,sug:S.sug}))}</div><p class="hint">The same words as a clean copy in easy-to-read handwriting. Your original card stays as it is.</p>`:typed(r,{en:S.en,sug:S.sug})}
     <p class="legend"><mark>Underlined</mark> words were hard to read. Best guess shown.</p>
     ${r.suggest?`<label class="chk" style="margin-top:10px"><input type="checkbox" id="sugchk" ${S.sug?'checked':''}> Include the suggested ${r.suggest.steps?'directions':'note'} (marked as not original)</label>`:''}`;
-  $('#main').innerHTML=`<button class="back" data-act="back">← Back to the drawer</button>
+  $('#main').innerHTML=`<button class="back" data-act="back">← Back to the recipe box</button>
   <div class="detail"><div class="orig"><div class="cardwrap">${paper(r)}</div><p class="note">${r.manual?'Typed in and shown as a card.':'The card as it was submitted.'} ${cap(r)}</p></div>
   <aside class="side"><div><h1>${esc(r.title)}</h1><p class="meta">${cap(r)}</p></div>
   <section class="box" aria-label="Interpret"><h2>${r.manual?'The recipe':'Interpret'}</h2>${tools}</section>
@@ -570,7 +546,7 @@ function renderAdd(){
   <label class="chk"><input type="checkbox" id="rights"> This is a family or personal recipe, not copied from a published cookbook.</label>
   <div id="ts"></div>
   <p class="err" id="err" hidden></p>
-  <div class="row"><button type="submit" class="btn primary">Add to the drawer</button><button type="button" class="btn" data-act="back">Cancel</button></div>
+  <div class="row"><button type="submit" class="btn primary">Add to the recipe box</button><button type="button" class="btn" data-act="back">Cancel</button></div>
   <p class="hint" style="margin:0">Photo details like location are removed before a card is shown. Cards can be removed on request.</p></form>`;
   let img=null,src=null,orig=null,rot=0,flip=false,crop=null,drag=null;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -678,7 +654,7 @@ document.addEventListener('click',e=>{
   else if(a==='look'){S.look=t.dataset.v;render()}
   else if(a==='closem')closeM();
   else if(a==='doprint'){document.body.classList.add('printing');setTimeout(()=>window.print(),50)}
-  else if(t.id==='home'){squirrel();S.view='browse';S.node='all';S.q='';$('#q').value='';S.decade='all';S.few=false;render();window.scrollTo(0,0)}
+  else if(t.id==='home'){S.view='browse';S.node='all';S.q='';$('#q').value='';S.decade='all';S.few=false;render();window.scrollTo(0,0)}
   else if(t.id==='addBtn'){S.view='add';render();window.scrollTo(0,0)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='sugchk'){S.sug=e.target.checked;renderDetail()}});
