@@ -246,7 +246,19 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .talk.play .bub{transform-origin:0 100%;animation:pop .35s 1.4s cubic-bezier(.3,1.6,.5,1) backwards}
 .talk.play .b2{animation-delay:3.6s}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
+/* Arlene at the top of Dessert: a small video in a Polaroid frame, with a speech bubble */
+.treat{display:flex;align-items:center;gap:22px;margin:4px 0 22px 6px}
+.treat button{border:0;padding:8px 8px 22px;background:#fff;width:clamp(150px,20vw,210px);flex:none;transform:rotate(-2.5deg);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.treat video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#8f9f8c}
+.treat p{position:relative;margin:0;background:#fff;color:var(--chrome);border:2px solid var(--chrome);border-radius:20px;padding:9px 18px;font:600 clamp(17px,2.2vw,22px)/1.25 var(--body);transform-origin:0 50%}
+.treat p::before,.treat p::after{content:"";position:absolute;right:100%;top:50%;border:solid transparent;border-right-color:var(--chrome);border-width:9px 15px 5px 0;transform:translateY(-50%)}
+.treat p::after{right:calc(100% - 3px);border-right-color:#fff;border-width:6px 12px 3px 0}
+.treat.hush p{visibility:hidden}
+.treat.tell p{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @media (max-width:520px){
+  .treat{gap:18px;margin-left:4px}
+  .treat button{width:140px}
+  .treat p{font-size:16px;padding:8px 12px;text-wrap:balance}
   .mast{padding-top:16px}
   .mast .brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;width:100%}
   .mast .bt{display:contents}
@@ -460,6 +472,22 @@ function renderTree(){
   TREE.forEach(g=>{h+=b(g.id,g.label,'grp');if(g.kids)h+=`<div class="kids">${g.kids.map(k=>b(k.id,k.label)).join('')}</div>`});
   $('#tree').innerHTML=h;
 }
+/* Arlene and her pie, shown above Dessert and its categories. One element is kept and moved, so filtering doesn't restart her.
+   She plays the first time Dessert is opened, and again when tapped; the bubble pops up with her wink. */
+const isDessert=id=>id==='sweets'||TREE.find(g=>g.id==='sweets').kids.some(k=>k.id===id);
+const treat=(()=>{let el,v,seen=false;const WINK=3.5;
+  const say=()=>{if(el.classList.contains('hush')){el.classList.remove('hush');el.classList.add('tell')}};
+  const start=()=>{el.classList.remove('tell');el.classList.add('hush');v.currentTime=0;v.play().catch(say)};
+  return main=>{
+    if(!el){el=document.createElement('div');el.className='treat';
+      el.innerHTML='<button id="treatBtn" aria-label="Play Arlene again"><video src="images/arlene-wink.mp4" poster="images/arlene-wink.webp" width="640" height="640" muted playsinline preload="auto" aria-label="Arlene holds up a fork and a slice of cherry pie, and winks"></video></button><p>I saved you a slice.</p>';
+      v=el.querySelector('video');v.muted=true;
+      v.ontimeupdate=()=>{if(v.currentTime>=WINK)say()};v.onended=v.onerror=say;
+      el.querySelector('p').onanimationend=()=>el.classList.remove('tell');
+      el.querySelector('button').onclick=e=>{e.stopPropagation();start()}}
+    main.querySelector('.head').after(el);
+    if(!seen){seen=true;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)start()}
+    else if(v.paused&&!v.ended&&v.currentTime>0)v.play().catch(say)}})();
 function renderBrowse(){
   const list=filtered(),nd=S.node==='all'?'All cards':(nodes[S.node].parent?nodes[S.node].parent+' › ':'')+nodes[S.node].label;
   const chip=(k,v,l,p)=>`<button class="chip" aria-pressed="${p}" data-chip="${k}" data-v="${v}">${l}</button>`;
@@ -469,6 +497,7 @@ function renderBrowse(){
   h+=chip('few','1','Little or no instructions',S.few)+'</div>';
   h+=list.length?'<div class="grid">'+list.map(r=>`<button class="item" data-open="${r.id}">${r.id===S.peek?SQ('peek',false,S.peekFace):''}<div class="cardwrap">${face(r)}</div><div class="cap"><b>${esc(r.title)}</b><span>${cap(r)}</span></div></button>`).join('')+'</div>':'<div class="empty">'+SQ('sq',Math.random()<.5,pick(FACES))+'<p style="margin:0">Nothing here but a squirrel. Try another search, category or decade.</p></div>';
   $('#main').innerHTML=h;
+  if(!S.q&&list.length&&isDessert(S.node))treat($('#main'));
 }
 function typed(r,o){
   const d=(o.en&&r.en)?r.en:r,s=r.suggest;
