@@ -218,13 +218,43 @@ fieldset{border:0;padding:0;margin:0}
   .btn.browse{display:inline-block}
   .detail{grid-template-columns:minmax(0,1fr);gap:24px}
 }
+@media (max-width:520px){
+  .top .wrap{gap:8px;flex-wrap:nowrap}
+  .top .search{flex-basis:0}
+  .top .search input{padding-inline:14px 6px;text-overflow:ellipsis}
+  .top .btn{padding-inline:12px;flex:none}
+}
 
 /* ===== Atomic Diner look: cherry red and mint, a black-and-white checkerboard strip, starbursts, bold outlined buttons ===== */
 body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg stroke-linecap='round' stroke-width='2.2' fill='none' opacity='.5'%3E%3Cg stroke='%2387CFC0' transform='translate(40 50)'%3E%3Cpath d='M0-14V14M-14 0H14M-10-10L10 10M10-10L-10 10'/%3E%3C/g%3E%3Cg stroke='%23E7A0A3' transform='translate(160 150) scale(.7)'%3E%3Cpath d='M0-14V14M-14 0H14M-10-10L10 10M10-10L-10 10'/%3E%3C/g%3E%3Cellipse cx='150' cy='45' rx='26' ry='9' stroke='%2387CFC0' transform='rotate(-25 150 45)'/%3E%3Ccircle cx='150' cy='45' r='3' fill='%23E7A0A3' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px}
 .top{background:var(--mint)}
 .top::after{height:16px;border-top:3px solid var(--chrome);background:conic-gradient(var(--chrome) 25%,#fff 0 50%,var(--chrome) 0 75%,#fff 0) 0 0/16px 16px}
 .brand b{font:400 36px/1 'Yellowtail',cursive;color:var(--accent)}
-.brand .bt span{color:var(--chrome)}
+/* Headline: a big name, and the squirrel doing the talking. It scrolls away; only the search bar below stays put. */
+.mast{background:var(--mint);margin-inline:-16px;padding:18px 16px 4px}
+.mast .brand{gap:clamp(8px,2vw,20px);align-items:flex-end;max-width:100%}
+.mast .brand .sq{width:auto;height:clamp(170px,20vw,226px);margin:-16px -12px 0 -14px}
+.mast .bt{align-items:flex-start;gap:clamp(10px,1.6vw,16px);min-width:0;padding-bottom:10px}
+.mast .brand b{font-size:clamp(46px,7.4vw,76px);line-height:.95;text-wrap:balance}
+.talk{display:flex;flex-wrap:wrap;gap:8px 12px}
+.mast .bt .bub{position:relative;background:#fff;color:var(--chrome);border:2px solid var(--chrome);border-radius:20px;padding:7px 16px;font:600 clamp(17px,2.2vw,23px)/1.25 var(--body)}
+.b1::before,.b1::after{content:"";position:absolute;right:100%;top:50%;border:solid transparent;border-right-color:var(--chrome);border-width:9px 15px 5px 0;transform:translateY(-50%)}
+.b1::after{right:calc(100% - 3px);border-right-color:#fff;border-width:6px 12px 3px 0}
+.mast .bt .b2{background:var(--accent);color:var(--accent-ink)}
+/* The bubbles pop up as he says each line; the delays match squirrel-talking.webp */
+.talk.wait .bub{opacity:0}
+.talk.play .bub{transform-origin:0 100%;animation:pop .35s 1.4s cubic-bezier(.3,1.6,.5,1) backwards}
+.talk.play .b2{animation-delay:3.6s}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@media (max-width:520px){
+  .mast{padding-top:16px}
+  .mast .brand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;width:100%}
+  .mast .bt{display:contents}
+  .mast .brand b{grid-area:1/1/2/3;font-size:min(11.6vw,58px);text-wrap:nowrap}
+  .mast .brand .sq{grid-area:2/1;height:164px;margin:-14px -10px 0 -14px}
+  .talk{grid-area:2/2;align-self:center;flex-direction:column;align-items:flex-start;gap:10px}
+  .mast .bt .bub{font-size:clamp(14px,4.15vw,17px);padding:7px 12px;white-space:nowrap}
+}
 .btn{border-radius:999px;border:2px solid var(--chrome);font-weight:600}
 .btn.primary{box-shadow:3px 3px 0 var(--chrome)}
 .search input{border:2px solid var(--chrome);border-radius:999px}
@@ -245,8 +275,10 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 </head>
 <body>
 
+<header class="mast"><div class="wrap">
+  <button class="brand" id="home" aria-label="Arlene's Kitchen Table, home. Are you hungry? That wasn't a question."><img class="sq" id="sqh" src="images/squirrel-rest.webp" alt="" width="346" height="380"><span class="bt"><b>Arlene's Kitchen Table</b><span class="talk"><span class="bub b1">Are you hungry?</span><span class="bub b2">That wasn&rsquo;t a question.</span></span></span></button>
+</div></header>
 <div class="top"><div class="wrap">
-  <button class="brand" id="home" aria-label="Arlene's Kitchen Table, home"><img class="sq" id="sqh" src="images/squirrel.webp" alt="" width="138" height="176" aria-hidden="true"><span class="bt"><b>Arlene's Kitchen Table</b><span>&ldquo;Are you hungry?&rdquo; That wasn&rsquo;t a question.</span></span></button>
   <div class="search"><input id="q" type="search" placeholder="Search cards, cooks or places" aria-label="Search recipes"></div>
   <button class="btn browse" id="browseBtn" aria-expanded="false">Browse</button>
   <button class="btn primary" id="addBtn">Add a card</button>
@@ -272,6 +304,18 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 <script src="config.js"></script>
 <script>
 const cfg=window.AKT_CONFIG||{};
+// The squirrel acts out the tagline once when the page opens, and again when he is tapped. Without motion, or if he can't load, the words simply show.
+const squirrel=(()=>{const im=document.querySelector('#sqh'),talk=document.querySelector('.talk'),still=matchMedia('(prefers-reduced-motion:reduce)');let file,url;
+  return async()=>{if(still.matches)return;
+    talk.classList.remove('play');talk.classList.add('wait');
+    const late=setTimeout(()=>talk.classList.remove('wait'),5000);
+    try{file=file||fetch('images/squirrel-talking.webp').then(r=>{if(!r.ok)throw 0;return r.blob()});
+      const old=url;url=URL.createObjectURL(await file);if(old)URL.revokeObjectURL(old);
+      im.src=url;await im.decode();clearTimeout(late);void talk.offsetWidth;talk.classList.add('play')}
+    catch{file=null;im.src='images/squirrel-rest.webp'}
+    clearTimeout(late);talk.classList.remove('wait')}})();
+squirrel();
+if(matchMedia('(max-width:520px)').matches)document.querySelector('#q').placeholder='Search cards';
 const TREE=[
  {id:'meals',label:'Meals',kids:[{id:'breakfast',label:'Breakfast'},{id:'lunch',label:'Lunch'},{id:'dinner',label:'Dinner'},{id:'casseroles',label:'Casseroles'},{id:'pasta',label:'Pasta Dishes'},{id:'sides',label:'Side Dishes'}]},
  {id:'sweets',label:'Dessert',kids:[{id:'cakes',label:'Cakes'},{id:'cookies',label:'Cookies & Bars'},{id:'pies',label:'Pies & Pastries'},{id:'puddings',label:'Puddings & Custards'},{id:'candy',label:'Candy'}]},
@@ -578,7 +622,7 @@ document.addEventListener('click',e=>{
   else if(a==='look'){S.look=t.dataset.v;render()}
   else if(a==='closem')closeM();
   else if(a==='doprint'){document.body.classList.add('printing');setTimeout(()=>window.print(),50)}
-  else if(t.id==='home'){S.view='browse';S.node='all';S.q='';$('#q').value='';S.decade='all';S.few=false;render();window.scrollTo(0,0)}
+  else if(t.id==='home'){squirrel();S.view='browse';S.node='all';S.q='';$('#q').value='';S.decade='all';S.few=false;render();window.scrollTo(0,0)}
   else if(t.id==='addBtn'){S.view='add';render();window.scrollTo(0,0)}
   else if(t.id==='browseBtn'){const o=document.body.classList.toggle('tree-open');t.setAttribute('aria-expanded',o)}
 });
