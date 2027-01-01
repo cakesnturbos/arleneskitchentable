@@ -41,13 +41,13 @@ button{cursor:pointer}
 .foot .says{font:500 24px/1.2 'Caveat',cursive;color:var(--accent);margin-bottom:6px}
 /* Snapshots of what Arlene was famous for: two in the headline, two in the footer. Narrow screens have no room up top, so all of them go in the footer. */
 .snaps{display:none;margin:0 12px 0 auto;flex:none;align-items:flex-start}
-.snaps .polaroid{width:clamp(138px,14vw,172px);font-size:20px;padding:9px 9px 5px}
+.snaps .polaroid{width:clamp(116px,13.2vw,172px);font-size:20px;padding:9px 9px 5px}
 .snaps .polaroid:first-child{transform:rotate(-5deg) translateY(-8px)}
-.snaps .polaroid:last-child{margin-left:-14px;transform:rotate(4deg) translateY(12px)}
+.snaps .polaroid:last-child{margin-left:-16px;transform:rotate(4deg) translateY(12px)}
 .album{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px 10px;margin-left:auto;padding-right:6px}
 .foot>.album{flex:0 1 auto}
 .album .polaroid:nth-child(odd){transform:rotate(-3deg)}
-@media (min-width:1000px){.snaps{display:flex}.album .extra{display:none}}
+@media (min-width:880px){.snaps{display:flex}.album .extra{display:none}}
 .polaroid{margin:0;flex:none;width:128px;background:#fff;color:#555;padding:8px 8px 4px;transform:rotate(2.5deg);box-shadow:0 2px 8px rgba(0,0,0,.28);text-align:center;font:500 17px/1.4 'Caveat',cursive}
 .polaroid img,.polaroid .ph{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .polaroid .ph{background:#E9E2CF;display:grid;place-items:center;font:400 12px/1.3 var(--body);color:#7a735f;padding:8px}
