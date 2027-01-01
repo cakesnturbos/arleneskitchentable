@@ -40,7 +40,7 @@ button{cursor:pointer}
 .foot>div{flex:1 1 280px;min-width:0}
 .foot .says{font:500 24px/1.2 'Caveat',cursive;color:var(--accent);margin-bottom:6px}
 /* Snapshots of what Arlene was famous for: two in the headline, two in the footer. Narrow screens have no room up top, so all of them go in the footer. */
-.snaps{display:none;margin:0 12px 0 auto;flex:none;align-items:flex-start}
+.snaps{display:none;order:-1;margin:0 0 0 8px;flex:none;align-items:flex-start}
 .snaps .polaroid{width:clamp(116px,13.2vw,172px);font-size:20px;padding:9px 9px 5px}
 .snaps .polaroid:first-child{transform:rotate(-5deg) translateY(-8px)}
 .snaps .polaroid:last-child{margin-left:-16px;transform:rotate(4deg) translateY(12px)}
@@ -240,9 +240,9 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 /* Headline: a big name, and Arlene with her fork and pie doing the talking. It scrolls away; only the search bar below stays put. */
 .mast{background:var(--mint);margin:0 -16px -1px;padding:20px 16px 8px}
 .mast .wrap{display:flex;align-items:center;gap:clamp(20px,3vw,34px)}
-.snap{flex:none;border:0;padding:8px 8px 22px;background:#fff;width:clamp(170px,19vw,212px);transform:rotate(-3deg);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.snap{flex:none;order:2;margin-right:8px;border:0;padding:8px 8px 22px;background:#fff;width:clamp(170px,19vw,212px);transform:rotate(3deg);box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .snap video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#8f9f8c}
-.mast .bt{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.mast .bt{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
 /* The name is drawn lettering: cream face, thick shadow, and a flourish off the last letter */
 .mast .brand{display:block;max-width:100%}
 .logo{display:block;width:clamp(400px,47vw,560px);max-width:100%;height:auto}
@@ -250,14 +250,14 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
 .led{fill:#F0B9A0;stroke:#F0B9A0}
 .lsd{fill:#B81F27;stroke:#B81F27}
 .lsh{fill:#1E4A42;stroke:#1E4A42;opacity:.28}
-.talk{margin:0;display:flex;flex-wrap:wrap;gap:8px 12px}
+.talk{margin:0;align-self:flex-end;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .mast .bt .bub{position:relative;background:#fff;color:var(--chrome);border:2px solid var(--chrome);border-radius:20px;padding:7px 16px;font:600 clamp(17px,2.2vw,23px)/1.25 var(--body)}
-.b1::before,.b1::after{content:"";position:absolute;right:100%;top:50%;border:solid transparent;border-right-color:var(--chrome);border-width:9px 15px 5px 0;transform:translateY(-50%)}
-.b1::after{right:calc(100% - 3px);border-right-color:#fff;border-width:6px 12px 3px 0}
+.b1::before,.b1::after{content:"";position:absolute;left:calc(100%);top:50%;border:solid transparent;border-left-color:var(--chrome);border-width:9px 0 5px 15px;transform:translateY(-50%)}
+.b1::after{left:calc(100% - 3px);border-left-color:#fff;border-width:6px 0 3px 12px}
 .mast .bt .b2{background:var(--accent);color:var(--accent-ink)}
 /* The second bubble lands on her wink */
 .talk.wait .bub{opacity:0}
-.talk.play .bub{transform-origin:0 100%;animation:pop .35s .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.talk.play .bub{transform-origin:100% 100%;animation:pop .35s .5s cubic-bezier(.3,1.6,.5,1) backwards}
 .talk.play .b2,.talk.one.play .b1{animation-delay:3.5s}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
 @media (max-width:520px){
@@ -272,12 +272,12 @@ body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
   .item .cap b{font-size:15px}
   .item .cap span{font-size:12.5px}
   .mast{padding-top:16px}
-  .mast .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 18px}
+  .mast .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 18px}
   .mast .bt{display:contents}
   .mast .brand{grid-area:1/1/2/3}
   .logo{width:100%;max-width:420px;margin-inline:auto}
-  .snap{grid-area:2/1;width:128px;padding-bottom:18px;margin:0 0 6px 4px}
-  .talk{grid-area:2/2;flex-direction:column;align-items:flex-start;gap:10px}
+  .snap{grid-area:2/2;width:128px;padding-bottom:18px;margin:0 4px 6px 0}
+  .talk{grid-area:2/1;align-self:center;gap:10px}
   .mast .bt .bub{font-size:clamp(13px,3.9vw,17px);padding:7px 11px;white-space:nowrap}
 }
 .btn{border-radius:999px;border:2px solid var(--chrome);font-weight:600}
